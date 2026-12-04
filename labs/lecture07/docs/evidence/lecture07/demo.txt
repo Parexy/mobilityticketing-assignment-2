@@ -1,0 +1,80 @@
+**********************
+PowerShell transcript start
+Start time: 20261204032226
+Username: DESKTOP\Parexy
+RunAs User: DESKTOP\Parexy
+Configuration Name: 
+Machine: DESKTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -noexit -command try { . "c:\Users\Parexy\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 27520
+PSVersion: 7.6.10
+PSEdition: Core
+GitCommitId: 7.6.10
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is .\docs\evidence\lecture07\demo.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app reset
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app baseline
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app overview
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app publish morning
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app book T201 campus-1
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app book T201 campus-1
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose exec -T postgres psql -U mobility -d mobility_l07 -c "select request_id, trip_id, booked_at_utc from lab07.bookings where request_id = 'campus-1';"
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app cancel T102
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app rename R1 "City Ring"
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app book T102 cancelled-1
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>$LASTEXITCODE
+2
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app publish morning
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app publish morning 2026-10-23T07:00:00Z 2026-10-23T08:00:00Z
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>$LASTEXITCODE
+1
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app overview
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app snapshot morning
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app publish revised
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>docker compose run --rm app snapshot revised
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cParexy\x5cDesktop\x5cDevelopmentDatabase\x5cmobilityticketing-lecture-7-starterPS C:\Users\Parexy\Desktop\DevelopmentDatabase\mobilityticketing-lecture-7-starter> ]633;B
+PS>Stop-Transcript
+**********************
+PowerShell transcript end
+End time: 20261204032332
+**********************

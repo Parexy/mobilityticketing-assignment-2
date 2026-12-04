@@ -1,0 +1,31 @@
+ Container mobility-l07-postgres-1 Running 
+ Container mobility-l07-postgres-1 Waiting 
+ Container mobility-l07-postgres-1 Healthy 
+ Container mobility-l07-app-run-b256300ce00d Creating 
+ Container mobility-l07-app-run-b256300ce00d Created 
+{
+  "Status": "Booked",
+  "Receipt": {
+    "RequestId": "campus-evidence-1",
+    "TripId": "T201",
+    "BookedAtUtc": "2026-12-04T02:27:47.397319Z"
+  }
+}
+ Container mobility-l07-postgres-1 Running 
+ Container mobility-l07-postgres-1 Waiting 
+ Container mobility-l07-postgres-1 Healthy 
+ Container mobility-l07-app-run-d9247426395c Creating 
+ Container mobility-l07-app-run-d9247426395c Created 
+{
+  "Status": "AlreadyBooked",
+  "Receipt": {
+    "RequestId": "campus-evidence-1",
+    "TripId": "T201",
+    "BookedAtUtc": "2026-12-04T02:27:47.397319Z"
+  }
+}
+    request_id     | trip_id |         booked_at_utc         
+-------------------+---------+-------------------------------
+ campus-evidence-1 | T201    | 2026-12-04 02:27:47.397319+00
+(1 row)
+
