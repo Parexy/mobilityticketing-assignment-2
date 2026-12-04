@@ -1,0 +1,10 @@
+PASS Normal search: ["LAB05-T-OK"]
+PASS End at 06:20: []
+PASS Start at 06:20: ["LAB05-T-OK"]
+PASS Reverse direction: ["LAB05-T-E"]
+PASS Next day: ["LAB05-T-F"]
+PASS Unknown destination: []
+PASS Equal times: end must be later than start
+PASS End before start: end must be later than start
+PASS Empty origin: fromStopId must be a non-empty string
+PASS Blank destination: toStopId must be a non-empty string

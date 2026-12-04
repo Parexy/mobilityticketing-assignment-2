@@ -1,0 +1,9 @@
+{
+  departures: 100,
+  bytes: 12307
+}
+{
+  departures: 1000,
+  bytes: 123007
+}
+Size ratio: 9.99x

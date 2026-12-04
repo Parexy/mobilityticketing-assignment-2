@@ -1,0 +1,32 @@
+Broken query:
+[
+  {
+    _id: 'LAB05:A'
+  },
+  {
+    _id: 'LAB05:B'
+  }
+]
+Departures in document B:
+[
+  {
+    tripId: 'LAB05-T-B1',
+    departureUtc: ISODate('2026-10-02T05:55:00.000Z'),
+    arrivalUtc: ISODate('2026-10-02T06:15:00.000Z'),
+    availableSeats: 10,
+    status: 'Scheduled'
+  },
+  {
+    tripId: 'LAB05-T-B2',
+    departureUtc: ISODate('2026-10-02T06:15:00.000Z'),
+    arrivalUtc: ISODate('2026-10-02T06:35:00.000Z'),
+    availableSeats: 10,
+    status: 'Cancelled'
+  }
+]
+Fixed query:
+[
+  {
+    _id: 'LAB05:A'
+  }
+]
