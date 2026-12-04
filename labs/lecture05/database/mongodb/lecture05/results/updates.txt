@@ -1,0 +1,175 @@
+1. Cancel every copy, search, then repeat the same update
+{
+  fixtureDocuments: 6,
+  alternativeDocuments: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+STOP-AIRPORT, 06:00-07:00
+[]
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+2. Cancel only A, inspect both searches, then repair C
+{
+  fixtureDocuments: 6,
+  alternativeDocuments: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+STOP-AIRPORT, 06:00-07:00
+[]
+STOP-CENTRAL, 06:00-07:00
+[
+  {
+    tripId: 'LAB05-T-OK',
+    departureUtc: ISODate('2026-10-02T06:20:00.000Z'),
+    arrivalUtc: ISODate('2026-10-02T06:40:00.000Z')
+  }
+]
+[
+  {
+    _id: 'LAB05:A',
+    toStopId: 'STOP-AIRPORT',
+    tripId: 'LAB05-T-OK',
+    status: 'Cancelled'
+  },
+  {
+    _id: 'LAB05:C',
+    toStopId: 'STOP-CENTRAL',
+    tripId: 'LAB05-T-OK',
+    status: 'Scheduled'
+  }
+]
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+STOP-AIRPORT, 06:00-07:00
+[]
+STOP-CENTRAL, 06:00-07:00
+[]
+[
+  {
+    _id: 'LAB05:A',
+    toStopId: 'STOP-AIRPORT',
+    tripId: 'LAB05-T-OK',
+    status: 'Cancelled'
+  },
+  {
+    _id: 'LAB05:C',
+    toStopId: 'STOP-CENTRAL',
+    tripId: 'LAB05-T-OK',
+    status: 'Cancelled'
+  }
+]
+3. Move every copy to 07:05-07:25
+{
+  fixtureDocuments: 6,
+  alternativeDocuments: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+STOP-AIRPORT, 06:00-07:00
+[]
+STOP-AIRPORT, 07:00-08:00
+[
+  {
+    tripId: 'LAB05-T-EDGE',
+    departureUtc: ISODate('2026-10-02T07:00:00.000Z'),
+    arrivalUtc: ISODate('2026-10-02T07:20:00.000Z')
+  },
+  {
+    tripId: 'LAB05-T-OK',
+    departureUtc: ISODate('2026-10-02T07:05:00.000Z'),
+    arrivalUtc: ISODate('2026-10-02T07:25:00.000Z')
+  }
+]
+STOP-CENTRAL, 06:00-07:00
+[]
+STOP-CENTRAL, 07:00-08:00
+[
+  {
+    tripId: 'LAB05-T-OK',
+    departureUtc: ISODate('2026-10-02T07:05:00.000Z'),
+    arrivalUtc: ISODate('2026-10-02T07:25:00.000Z')
+  }
+]
+4. Change the displayed price for CPH / LINE-M2
+{
+  fixtureDocuments: 6,
+  alternativeDocuments: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+[
+  {
+    _id: 'LAB05:A',
+    cityId: 'CPH',
+    routeId: 'LINE-M2',
+    price: Decimal128('40.00'),
+    currency: 'DKK'
+  },
+  {
+    _id: 'LAB05:B',
+    cityId: 'CPH',
+    routeId: 'LAB-OTHER-ROUTE',
+    price: Decimal128('36.00'),
+    currency: 'DKK'
+  },
+  {
+    _id: 'LAB05:C',
+    cityId: 'CPH',
+    routeId: 'LINE-M2',
+    price: Decimal128('40.00'),
+    currency: 'DKK'
+  },
+  {
+    _id: 'LAB05:D',
+    cityId: 'LAB-OTHER-CITY',
+    routeId: 'LINE-M2',
+    price: Decimal128('36.00'),
+    currency: 'DKK'
+  },
+  {
+    _id: 'LAB05:E',
+    cityId: 'CPH',
+    routeId: 'LINE-M2',
+    price: Decimal128('40.00'),
+    currency: 'DKK'
+  },
+  {
+    _id: 'LAB05:F',
+    cityId: 'CPH',
+    routeId: 'LINE-M2',
+    price: Decimal128('40.00'),
+    currency: 'DKK'
+  }
+]

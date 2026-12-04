@@ -1,0 +1,2 @@
+LAB05:INVALID-DATE: rejected as expected, error 121
+LAB05:INVALID-SEATS: rejected as expected, error 121
