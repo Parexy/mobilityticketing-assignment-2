@@ -1,92 +1,35 @@
-# MobilityTicketing: Lecture 9 starter
+# MobilityTicketing review guide
 
-PostgreSQL 17 environment, fixture data, SQL scripts and a booking-function stub.
-Requires Docker with Compose. Run shell commands from this repository's root.
+## Submitted version and setup
 
-## Start
+The five labs are together in this repository. The hand-in links directly to the submitted commit. To open the same version in PowerShell, copy the full hash from the hand-in when prompted.
 
-```sh
-docker compose up -d --wait postgres
-docker compose exec -T postgres bash /lab/run.sh reset
+```powershell
+git clone https://github.com/Parexy/mobilityticketing-assignment-2.git MobilityTicketing-review
+cd MobilityTicketing-review
+$commit = Read-Host "Submitted commit hash"
+git checkout --detach $commit
+git rev-parse HEAD
 ```
 
-The database is `mobility_l09`, with user and password `mobility`. It runs inside
-the container. No host port or local PostgreSQL installation is required.
+Use Docker Desktop with Linux containers and Docker Compose. Lecture 6 also uses the .NET 8 SDK and runtime on the host. Start each demo from the repository root in a fresh terminal. Run `docker compose down` in the current lab folder before switching labs. Lectures 5 and 6 both use port 27017. The reset commands in the [demo instructions](REPRODUCE.md) replace the fixture data for that lab.
 
-## Commands
+## Where to find each topic
 
-```sh
-docker compose exec -T postgres bash /lab/run.sh load
-docker compose exec -T postgres bash /lab/run.sh inspect
-docker compose exec -T postgres bash /lab/run.sh check
-```
+| Topic | What to look for | Implementation and checks | Recorded evidence |
+|---|---|---|---|
+| MongoDB journey search | The embedded document groups departures by city, route, direction and service date. A trip can appear under two destinations. Updating just the Airport copy left Central offering a cancelled trip. Updating both removed it from both searches. | [Fixture](labs/lecture05/database/mongodb/lecture05/setup.js) · [Both queries](labs/lecture05/database/mongodb/lecture05/journey_queries.js) · [Update](labs/lecture05/database/mongodb/lecture05/updates.js) · [Model comparison test](labs/lecture05/database/mongodb/lecture05/compare_models.js) | [Update output](labs/lecture05/database/mongodb/lecture05/results/updates.txt) · [Comparison output](labs/lecture05/database/mongodb/lecture05/results/model-comparison.txt) |
+| Redis search cache | An identical morning search went from one MongoDB call to zero. After cancellation the direct search returned an empty list, while the cache still showed the trip until the key was deleted. The normal TTL is 20 seconds. The cancellation demo uses five minutes so there is time to inspect the stale entry. | [Cache](labs/lecture06/database/redis/lecture06/CacheLab/CachedJourneySearch.cs) · [Key](labs/lecture06/database/redis/lecture06/CacheLab/SearchKey.cs) · [Test commands](labs/lecture06/database/redis/lecture06/CacheLab/Program.cs) | [Hits, expiry, cancellation and outage](labs/lecture06/database/redis/lecture06/README.md) |
+| Route overview | The board needs one row per route with the count and next scheduled departure in the selected window. The live query calculates both in PostgreSQL. Publishing saves the displayed values so the morning plan can still be read after a cancellation or rename. | [Queries](labs/lecture07/src/MobilityTicketing.Lecture07/Queries) · [Implementation](labs/lecture07/src/MobilityTicketing.Lecture07/StudentApplication.cs) · [Tests](labs/lecture07/tests/MobilityTicketing.Lecture07.Tests) | [Read counts and plan changes](labs/lecture07/docs/evidence/lecture07/README.md) · [51 passing tests](labs/lecture07/docs/evidence/lecture07/test-results.txt) |
+| Departure query | Find the first 20 scheduled trips on a route for one UTC day, ordered by departure and ID. Compare the baseline, UTC range rewrite, route-only index and chosen partial index on both R-7 and R-0. | [Queries and index](labs/lecture08/queries) · [Measurement and correctness checks](labs/lecture08/run.sh) | [Medians and trade-offs](labs/lecture08/docs/evidence.md) · [Raw plans](labs/lecture08/docs) · [Ordered result checks](labs/lecture08/docs/check-chosen.txt) |
+| Last-seat booking | The booking row and conditional seat increment share a transaction. If a competing request takes the last seat, the waiting update finds no free seat and its booking rolls back. The unique request ID also lets a passenger retry a successful booking and get the same ID. | [Booking function](sql/book.sql) · [Single-session checks](sql/check.sql) · [Final-state inspection](sql/inspect.sql) | [Two-session results, commit, rollback and replay](docs/evidence.md) |
 
-| Command | Effect |
-| --- | --- |
-| `reset` | Recreates `lab09`, restores fixture data and loads `sql/book.sql`. |
-| `load` | Loads `sql/book.sql` without resetting data. |
-| `inspect` | Prints trip counters and booking counts. |
-| `check` | Runs the supplied checks. Temporary fixture changes are rolled back. |
+## Two decisions for discussion
 
-`reset` does not change files on your computer. End open database transactions
-before resetting or running checks. The checks fail while `sql/book.sql` contains
-the initial stub.
+**Calculate the live board when it is opened.** Loading trips for each route took 201 reads on the 200-route fixture and materialized 100,000 trips. Projecting straight to the board rows gave the same result in one read and materialized zero trip entities. A stored summary could save work on repeated reads of the same window, but cancelling its earliest trip would also require updating the summary. Only published plans need to keep the old values. After T102 was cancelled and R1 renamed, the live board showed City Ring, one departure, 06:20. The published morning plan still showed City Loop, two departures, 06:00. [Route measurements](labs/lecture07/docs/evidence/lecture07/README.md)
 
-## Open a database session
+**Keep the partial index for scheduled departures.** The route-only index helped R-7, but PostgreSQL skipped it on the busier R-0. Indexing scheduled trips by route, departure time and ID lets PostgreSQL stop after the first 20 entries in order. On R-0 the median across five warm runs was 7.788 ms for the baseline, 3.618 ms for the rewrite alone, 3.109 ms with the route-only index and 0.050 ms with the chosen index. The trade-off is space and write cost. The chosen index used 4,408 kB against 832 kB for route alone, and rescheduling a trip changes an indexed value. [Plans and measurements](labs/lecture08/docs/evidence.md)
 
-```sh
-docker compose exec postgres psql -X -U mobility -d mobility_l09 -v ON_ERROR_STOP=1 -v VERBOSITY=verbose
-```
+## One limitation to check next
 
-Run this command in each terminal when multiple sessions are needed. At the
-`psql` prompt:
-
-```sql
-\pset pager off
-```
-
-Use `\i /lab/sql/filename.sql` to run a SQL file. Files in this repository are
-mounted at `/lab` inside the container. Use `\q` to exit. After an error inside a
-transaction, run `ROLLBACK;` before starting another transaction.
-
-## Files
-
-| Path | Contents |
-| --- | --- |
-| `compose.yaml` | PostgreSQL container and persistent data volume. |
-| `database/setup.sql` | Schema and fixture data. |
-| `sql/book.sql` | Booking-function stub loaded by `reset` and `load`. |
-| `sql/unsafe-read.sql` | Reads fixture data into psql variables. |
-| `sql/unsafe-write.sql` | Uses variables populated by the read script. |
-| `sql/inspect.sql` | Database inspection query. |
-| `sql/check.sql` | Supplied function checks. |
-| `sql/variants/` | Empty directory for additional SQL files. |
-| `docs/evidence.md` | Empty notes file. |
-
-The unsafe scripts require psql variables named `trip_id`, `request_id` and
-`passenger_id`. Set them with `\set variable_name value`. Run the read script
-before the write script in the same session. They do not begin or end a transaction.
-
-The function signature is:
-
-```sql
-lab09.book(p_request_id text, p_passenger_id text, p_trip_id text) RETURNS bigint
-```
-
-## Save output
-
-From a shell:
-
-```sh
-docker compose exec -T postgres bash /lab/run.sh inspect > docs/result.txt
-```
-
-## Stop and troubleshoot
-
-```sh
-docker compose stop
-docker compose logs postgres
-```
-
-Stopping preserves the database volume. If a query waits, check for an unfinished
-transaction in another session. The supplied checks use a five-second lock timeout.
+When Redis was stopped, MongoDB still returned the morning trip, but the search took 11 seconds. The cache read and the attempt to write the result each timed out. If MongoDB also failed, the command returned an error so a passenger would not mistake an outage for an empty timetable. Next, repeat the Redis-only outage with a shorter cache timeout and skip the cache write after a failed read. Compare elapsed time, the trip IDs and MongoDB calls, then restart Redis and check that a second request hits the cache again. [Outage measurements](labs/lecture06/database/redis/lecture06/README.md)
