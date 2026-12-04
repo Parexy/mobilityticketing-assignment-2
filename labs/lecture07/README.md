@@ -1,6 +1,6 @@
-# MobilityTicketing: Lecture 7 starter
+# Lecture 7 — Route overview
 
-Build a live departure board, saved dispatch plans and booking operations. The [application contract](docs/contract.md) defines the required behavior.
+The live board shows the departure count and next scheduled trip for each route. Published plans keep the values shown when the plan was saved. The [application contract](docs/contract.md) defines the required behavior.
 
 You need Docker Desktop with Compose. Run these commands from this directory:
 
@@ -14,11 +14,11 @@ docker compose run --rm tests --filter Category=Starter
 
 The fixture contains four routes and nine trips. The default window is 23 October 2026, 06:00 to 07:00 UTC. `baseline` uses lazy loading and saves its SQL and results in `docs/evidence/lecture07/logs/`.
 
-Implement the six methods in `StudentApplication.cs`, and put your snapshot schema in `database/postgres/lecture07/03-read-model.sql`. Use your own command and query classes. The [contract](docs/contract.md) defines the required behavior. Keep your design note in `docs/design.md` and your measurements in `docs/evidence/lecture07/README.md`.
+The [application code](src/MobilityTicketing.Lecture07/StudentApplication.cs) handles the board, published plans and bookings. The [design notes](docs/design.md) explain the live query and snapshot schema. The [measurements](docs/evidence/lecture07/README.md) compare both fixture sizes.
 
 After editing code or SQL, rebuild with `docker compose build app tests`. Run `reset` to apply schema changes. It recreates `lab07` and clears bookings and published plans. Tests reset their own database, `mobility_l07_test`.
 
-Once implemented, try this sequence. The initial reset makes it repeatable:
+Run this sequence to compare the live board with a saved plan:
 
 ```sh
 docker compose run --rm app reset
@@ -46,7 +46,7 @@ docker compose run --rm app baseline
 docker compose run --rm app overview
 ```
 
-This fixture has 200 routes and 100,000 trips. Keep the SQL logs and record the executed reads and loaded entities for both sizes.
+This fixture has 200 routes and 100,000 trips. Compare the executed reads and loaded entities in the two outputs.
 
 Run the implementation checks and your own tests:
 
@@ -55,6 +55,6 @@ docker compose run --rm tests --filter Category=Acceptance
 docker compose run --rm tests --filter Category=Student
 ```
 
-The nine Starter checks pass before you begin. Acceptance checks fail until the application is implemented. `StudentTests.cs` starts empty: add at least four tests and check that they actually run.
+The [saved test output](docs/evidence/lecture07/test-results.txt) records 51 passes across the starter, acceptance and student tests.
 
 For startup problems, check `docker compose logs postgres`. Stop the lab with `docker compose stop`.

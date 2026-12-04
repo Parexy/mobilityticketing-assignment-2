@@ -1,6 +1,6 @@
-# MobilityTicketing: Lecture 9 starter
+# Lecture 9 — Last-seat booking
 
-PostgreSQL 17 environment, fixture data, SQL scripts and a booking-function stub.
+Two passengers can request the last seat on the same trip. The [booking function](sql/book.sql) checks capacity and saves the booking in one PostgreSQL transaction.
 Requires Docker with Compose. Run shell commands from this repository's root.
 
 ## Start
@@ -29,8 +29,7 @@ docker compose exec -T postgres bash /lab/run.sh check
 | `check` | Runs the supplied checks. Temporary fixture changes are rolled back. |
 
 `reset` does not change files on your computer. End open database transactions
-before resetting or running checks. The checks fail while `sql/book.sql` contains
-the initial stub.
+before resetting or running checks. The [two-session demo](REPRODUCE.md#5-last-seat-transaction) shows what happens when the first passenger commits or rolls back.
 
 ## Open a database session
 
@@ -55,13 +54,13 @@ transaction, run `ROLLBACK;` before starting another transaction.
 | --- | --- |
 | `compose.yaml` | PostgreSQL container and persistent data volume. |
 | `database/setup.sql` | Schema and fixture data. |
-| `sql/book.sql` | Booking-function stub loaded by `reset` and `load`. |
+| `sql/book.sql` | Booking function loaded by `reset` and `load`. |
 | `sql/unsafe-read.sql` | Reads fixture data into psql variables. |
 | `sql/unsafe-write.sql` | Uses variables populated by the read script. |
 | `sql/inspect.sql` | Database inspection query. |
 | `sql/check.sql` | Supplied function checks. |
-| `sql/variants/` | Empty directory for additional SQL files. |
-| `docs/evidence.md` | Empty notes file. |
+| `sql/variants/` | Booking variants used to compare conditional updates, locks and retries. |
+| `docs/evidence.md` | Recorded waits, errors and final seat counts from the concurrency tests. |
 
 The unsafe scripts require psql variables named `trip_id`, `request_id` and
 `passenger_id`. Set them with `\set variable_name value`. Run the read script

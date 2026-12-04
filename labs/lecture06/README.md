@@ -1,8 +1,6 @@
-# MobilityTicketing: Lecture 6 starter
+# Lecture 6 — Redis journey-search cache
 
-Add Redis caching around your journey search. Continue in your existing repository, or use this starter with the lecture 5 fixture.
-
-You need Docker Desktop with Compose and .NET 8 or later for the optional C# helper. Start MongoDB and Redis from this directory:
+The C# app reads journey searches from MongoDB and caches the results in Redis. Start both services from this directory using Docker Compose. The commands below use the .NET 8 SDK.
 
 ```sh
 docker compose up -d mongo redis
@@ -13,14 +11,18 @@ docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/reset.js
 Run the uncached C# helper:
 
 ```sh
-dotnet run --project database/redis/lecture06/CacheLab
+dotnet run --project database/redis/lecture06/CacheLab -- raw morning
 ```
 
 Expect only `LAB05-T-OK` and one MongoDB call. MongoDB is available at `localhost:27017`; Redis at `localhost:6379`. PostgreSQL setup is retained from the lecture 5 starter.
 
-The helper supplies the original `journey_search` query. Adapt it if you use the alternative collection. Implement your key function, cache-aside wrapper and failure handling in `database/redis/lecture06/`. Save the Lua script from the lab there. Record your observations in `docs/evidence/lecture06/README.md` and link them from your existing `docs/dossier.md`.
+Run the same morning search twice to compare a cache miss and a hit. With a fresh cache, the first request reads MongoDB and the second reads Redis.
 
-Follow the Implementation lab in Moodle for the exercises and expected results. Redis persistence is disabled because it is a disposable cache for this lab.
+```sh
+dotnet run --project database/redis/lecture06/CacheLab -- twice morning
+```
+
+The [recorded results](database/redis/lecture06/README.md) include key expiry, stale results after cancellation and a Redis outage. The [demo instructions](../../REPRODUCE.md#2-redis) show how to repeat those checks.
 
 Stop the services:
 

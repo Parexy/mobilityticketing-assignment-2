@@ -2,7 +2,7 @@
 
 ## Submitted version and setup
 
-The five labs are together in this repository. The hand-in links directly to the submitted commit. To open the same version in PowerShell, copy the full hash from the hand-in when prompted.
+This repository contains seven labs from lectures 5–11. The five topics in this review guide come from lectures 5–9. Lecture 9 is at the repository root. The other six labs are under `labs/`, including [MongoDB replication](labs/lecture10) and [cloud storage](labs/lecture11). To open the submitted version, run the commands below and enter the commit hash from the hand-in.
 
 ```powershell
 git clone https://github.com/Parexy/mobilityticketing-assignment-2.git MobilityTicketing-review
