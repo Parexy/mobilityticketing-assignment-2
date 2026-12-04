@@ -1,0 +1,13 @@
+ Container mobility-l07-postgres-1 Running 
+ Container mobility-l07-postgres-1 Waiting 
+ Container mobility-l07-postgres-1 Healthy 
+ Container mobility-l07-tests-run-a3b7a60d68bb Creating 
+ Container mobility-l07-tests-run-a3b7a60d68bb Created 
+Test run for /src/tests/MobilityTicketing.Lecture07.Tests/bin/Release/net8.0/MobilityTicketing.Lecture07.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: /evidence/tests/_b1e2ae13b039_2026-12-04_02_27_31.trx
+
+Passed!  - Failed:     0, Passed:    51, Skipped:     0, Total:    51, Duration: 5 s - MobilityTicketing.Lecture07.Tests.dll (net8.0)
